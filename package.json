@@ -1,0 +1,21 @@
+{
+  "name": "repairdesk-pro",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"npm run dev -w @repairdesk/api\" \"npm run dev -w @repairdesk/web\"",
+    "build": "npm run build -w @repairdesk/web",
+    "test": "npm run test -w @repairdesk/api && npm run test -w @repairdesk/web",
+    "start": "npm run start -w @repairdesk/api",
+    "db:migrate": "npm run db:migrate -w @repairdesk/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

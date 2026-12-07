@@ -1,0 +1,7 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { hashPassword, verifyPassword, makeToken, tokenHash, parseBearer } from '../src/crypto.js';
+import { readConfig } from '../src/config.js';
+test('password hashing, independent salts, and verification', async () => { const p = 'test-only-password-123'; const a = await hashPassword(p), b = await hashPassword(p); assert.notEqual(a, b); assert.equal(await verifyPassword(p, a), true); assert.equal(await verifyPassword('wrong', a), false); assert.equal(await verifyPassword(p, null), false); });
+test('opaque session token parsing and hashing', () => { const a = makeToken(), b = makeToken(); assert.notEqual(a, b); assert.equal(parseBearer('Bearer ' + a), a); assert.equal(parseBearer('Bearer ' + a + 'x'), null); assert.equal(parseBearer(undefined), null); assert.equal(tokenHash(a).length, 64); });
+test('empty config is a disabled database, production requires verified TLS', () => { assert.equal(readConfig({}).databaseUrl, ''); assert.equal(readConfig({}).registration, false); assert.throws(() => readConfig({ NODE_ENV: 'production', DATABASE_URL: 'postgres://host/db' })); assert.throws(() => readConfig({ DATABASE_URL: 'postgres://host/db?sslmode=no-verify' })); assert.throws(() => readConfig({ NODE_ENV: 'production', CORS_ORIGINS: 'http://example.com' })); assert.deepEqual(readConfig({ CORS_ORIGINS: 'https://localhost,capacitor://localhost' }).origins, ['https://localhost', 'capacitor://localhost']); });

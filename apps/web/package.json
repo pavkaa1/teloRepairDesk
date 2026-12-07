@@ -1,0 +1,37 @@
+{
+  "name": "@repairdesk/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node --test test/*.test.mjs",
+    "mobile:sync": "cap sync",
+    "mobile:android": "cap open android",
+    "mobile:ios": "cap open ios"
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "lucide-react": "^0.468.0",
+    "@capacitor/core": "^8.4.3",
+    "@capacitor/android": "^8.4.3",
+    "@capacitor/ios": "^8.4.3",
+    "@capacitor/filesystem": "^8.1.6",
+    "@capacitor/share": "^8.0.0",
+    "pdfmake": "^0.3.16"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.4.3",
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5",
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.1",
+    "typescript": "^5.8.3",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/node": "^22.0.0"
+  }
+}

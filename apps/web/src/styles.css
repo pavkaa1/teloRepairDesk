@@ -1,0 +1,42 @@
+@import "tailwindcss";
+@theme { --color-brand-50:#eef4fb; --color-brand-100:#dbe9f8; --color-brand-600:#285eaa; --color-brand-700:#214e91; --color-ink:#101d30; --font-sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+@layer base { html { color-scheme:light; } body { @apply m-0 bg-slate-50 text-slate-900 antialiased; } button { @apply cursor-pointer; } button:disabled { @apply cursor-not-allowed opacity-50; } :focus-visible { @apply outline-2 outline-offset-2 outline-brand-600; } input,select,textarea { @apply w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400; } input[type=file] { @apply text-xs; } textarea { @apply min-h-24 resize-y; } h1,h2,h3 { @apply break-words; } }
+@layer components { .card { @apply rounded-xl border border-slate-200 bg-white p-5 shadow-sm; } .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors disabled:opacity-50; } .btn-primary { @apply bg-brand-600 text-white hover:bg-brand-700; } .btn-secondary { @apply border border-slate-300 bg-white text-slate-700 hover:bg-slate-100; } .btn-danger { @apply border border-red-200 bg-white text-red-700 hover:bg-red-50; } .btn-ghost { @apply text-slate-600 hover:bg-slate-100; } .field { @apply grid gap-1.5 text-sm font-medium text-slate-700; } .badge { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium whitespace-nowrap; } .badge-neutral { @apply bg-slate-100 text-slate-700; } .badge-green { @apply bg-emerald-50 text-emerald-800; } .badge-amber { @apply bg-amber-50 text-amber-900; } .modal { @apply fixed inset-0 m-auto max-h-[90dvh] w-[min(94vw,36rem)] overflow-auto rounded-2xl border border-slate-200 bg-white p-0 text-slate-900 shadow-xl; } .modal::backdrop { background:rgb(15 23 42 / .55); } .modal-inner { @apply p-5 sm:p-7; } .nav-item { @apply flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-left text-sm font-medium text-slate-300 hover:bg-white/10 hover:text-white; } .nav-active { @apply bg-white/12 text-white; } .table-cell { @apply px-4 py-3 text-left align-top; } }
+.safe-top {padding-top:env(safe-area-inset-top,0px)} .safe-bottom {padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important;}}
+@media print{body{background:white!important;} #app-shell{display:none!important;} dialog[open]{position:static!important;width:100%!important;max-height:none!important;margin:0!important;border:0!important;box-shadow:none!important;overflow:visible!important;} dialog::backdrop{display:none!important;} .modal-inner{padding:0!important;} .no-print,dialog .modal-inner>div:first-child{display:none!important;} .receipt{border:0!important;padding:0!important;} @page{size:A4;margin:16mm;}}
+
+/* Appearance presets — no browser storage or API changes. */
+.app-sidebar { background:#e9f1fb; color:#15253d; border-right:1px solid #d6e2f0; }
+.app-sidebar .text-slate-400 { color:#526780; }
+.app-sidebar .border-white\/10 { border-color:#cddced; }
+.app-sidebar .nav-item { color:#334963; }
+.app-sidebar .nav-item:hover { background:#d9e8fa; color:#173d70; }
+.app-sidebar .nav-active { background:#c9e0fc; color:#174980; }
+.theme-option { display:grid; gap:12px; text-align:left; border:1px solid var(--color-slate-300); border-radius:12px; padding:12px; min-width:0; }
+.theme-option:hover { border-color:var(--color-brand-600); }
+.theme-selected { border-color:var(--color-brand-600); box-shadow:0 0 0 1px var(--color-brand-600); }
+.theme-preview { display:flex; height:88px; border:1px solid #64748b55; border-radius:7px; overflow:hidden; background:#f8fafc; }
+.preview-sidebar { width:27%; background:#dbe9f8; border-right:1px solid #64748b33; }
+.preview-content { display:grid; align-content:center; gap:7px; flex:1; padding:10px; }
+.preview-content span { height:9px; border-radius:3px; background:#dbe4ef; }
+.preview-content span:first-child { width:60%; background:#3982de; }
+.theme-preview-dark { background:#101722; }
+.theme-preview-dark .preview-sidebar { background:#0b111b; }
+.theme-preview-dark .preview-content span:not(:first-child) { background:#29384d; }
+html[data-theme="dark"] { color-scheme:dark; --color-slate-50:#101722; --color-slate-100:#202c3b; --color-slate-200:#2b384a; --color-slate-300:#40516a; --color-slate-400:#8495ad; --color-slate-500:#a0aec0; --color-slate-600:#b4c0d0; --color-slate-700:#cbd5e1; --color-slate-800:#e2e8f0; --color-slate-900:#f1f5f9; --color-ink:#f1f5f9; --color-brand-50:#172e4b; --color-brand-600:#60a5fa; --color-brand-700:#93c5fd; --color-red-50:#351e27; --color-red-200:#653541; --color-red-700:#fca5a5; --color-red-800:#fecaca; --color-emerald-50:#15352b; --color-emerald-200:#2b5848; --color-emerald-700:#86efac; --color-emerald-800:#a7f3d0; --color-amber-50:#392d18; --color-amber-900:#fde68a; }
+html[data-theme="dark"] body { background:#101722; }
+html[data-theme="dark"] :is(.bg-white,.card,.modal,.btn-secondary,.btn-danger,input,select,textarea) { background-color:#172130; }
+html[data-theme="dark"] :is(.btn-primary,.app-sidebar .bg-brand-600) { background-color:#2563eb; color:white; }
+html[data-theme="dark"] .btn-primary:hover { background-color:#1d4ed8; }
+html[data-theme="dark"] :is(.btn-secondary,.btn-ghost):hover { background-color:#26364b; }
+html[data-theme="dark"] .btn-danger:hover { background-color:#351e27; }
+html[data-theme="dark"] .app-sidebar { background:#0b111b; color:#f1f5f9; border-color:#243247; }
+html[data-theme="dark"] .app-sidebar .text-slate-400 { color:#a0aec0; }
+html[data-theme="dark"] .app-sidebar .border-white\/10 { border-color:#29384d; }
+html[data-theme="dark"] .app-sidebar .nav-item { color:#b4c0d0; }
+html[data-theme="dark"] .app-sidebar .nav-item:hover { background:#1b2b40; color:white; }
+html[data-theme="dark"] .app-sidebar .nav-active { background:#1657a6; color:white; }
+/* Receipts remain paper-colored regardless of interface theme. */
+html[data-theme="dark"] .receipt { background:#fff; color:#0f172a; --color-slate-200:#e2e8f0; --color-slate-600:#475569; --color-slate-700:#334155; --color-slate-100:#f1f5f9; --color-emerald-50:#ecfdf5; --color-emerald-800:#065f46; --color-amber-50:#fffbeb; --color-amber-900:#78350f; }
+@media print { html[data-theme="dark"] .receipt { color:#0f172a!important; background:white!important; } }
